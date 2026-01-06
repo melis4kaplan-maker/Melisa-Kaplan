@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Proje</title>
+
+  <style>
+    body{
+      margin:0;
+      height:100vh;
+      background:#111;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      font-family:Arial;
+    }
+
+    button{
+      margin-bottom:20px;
+      padding:10px 24px;
+      font-size:16px;
+      border:0;
+      border-radius:20px;
+      cursor:pointer;
+    }
+
+    #wrap{
+      position:relative;
+      width:80%;
+      max-width:800px;
+      aspect-ratio:16/9;
+    }
+
+    video{
+      position:absolute;
+      inset:0;
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      border-radius:12px;
+      transition:opacity .4s;
+    }
+
+    #videoB{
+      opacity:0;
+    }
+  </style>
+</head>
+
+<body>
+
+  <button id="btn">Zamanında Kalktın</button>
+
+  <div id="wrap">
+    <video id="videoA" src="video1.mp4" muted playsinline></video>
+    <video id="videoB" src="video2.mp4" muted playsinline></video>
+  </div>
+
+  <script>
+    const A = document.getElementById("videoA");
+    const B = document.getElementById("videoB");
+    const btn = document.getElementById("btn");
+
+    let started = false;
+    let state = 0;
+
+    A.onended = () => {
+      A.currentTime = 0;
+      B.currentTime = 0;
+      A.play();
+      B.play();
+    };
+
+    B.onended = A.onended;
+
+    btn.onclick = () => {
+      if(!started){
+        A.play();
+        B.play();
+        started = true;
+        return;
+      }
+
+      const t = A.currentTime;
+      A.currentTime = B.currentTime = t;
+
+      if(state === 0){
+        A.style.opacity = 0;
+        B.style.opacity = 1;
+        A.muted = true;
+        B.muted = false;
+        btn.innerText = "Geç Kaldın";
+        state = 1;
+      }else{
+        A.style.opacity = 1;
+        B.style.opacity = 0;
+        A.muted = false;
+        B.muted = true;
+        btn.innerText = "Zamanında Kalktın";
+        state = 0;
+      }
+    };
+  </script>
+
+</body>
+</html>
